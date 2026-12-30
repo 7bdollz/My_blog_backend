@@ -7,7 +7,10 @@ const loginController = (req, res, next) => {
       return next(error);
     }
     if (!user) {
-      return res.status(401).json({ message: "invalid credentials" });
+      return res.status(401).json({ message: "Username or password is incorrect" });
+    }
+    if (user.role !== "ADMIN" || !user.isActive) {
+      return res.status(403).json({ message: "This editor is restricted to administrators" });
     }
     const token = jwt.sign(
       { id: user.id, username: user.username },

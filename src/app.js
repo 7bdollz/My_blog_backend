@@ -1,6 +1,6 @@
 import express, { urlencoded } from "express";
 import session from "express-session";
-import PrismaSessionStore from "@quixo3/prisma-session-store";
+import { PrismaSessionStore } from "@quixo3/prisma-session-store";
 import errorHandler from "./middlewares/error_handler.js";
 import indexRouter from "./routers/index_route.js";
 import cookieParser from "cookie-parser";
@@ -12,15 +12,20 @@ const app = express();
 
 const allowedOrigins = [
   "http://localhost:5173",
+  "http://localhost:5174",
   "http://localhost:3000",
   "https://yourfrontend.com",
 ];
+const localOriginPattern = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
 
 app.use(
   cors({
     origin: (origin, callback) => {
       // Allow tools like Postman or server-to-server requests
-      if (!origin || allowedOrigins.includes(origin)) {
+      const isAllowedLocalOrigin =
+        process.env.NODE_ENV !== "production" && localOriginPattern.test(origin || "");
+
+      if (!origin || allowedOrigins.includes(origin) || isAllowedLocalOrigin) {
         callback(null, true);
       } else {
         callback(new Error("Not allowed by CORS"));
