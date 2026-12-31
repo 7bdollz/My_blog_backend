@@ -11,7 +11,16 @@ const getCommentsController = async (req, res, next) => {
         },
       },
     });
-    res.json(comments);
+    if (req.query.threaded === "false") return res.json(comments);
+
+    const byId = new Map(comments.map((comment) => [comment.id, { ...comment, replies: [] }]));
+    const roots = [];
+    for (const comment of byId.values()) {
+      const parent = comment.parentId ? byId.get(comment.parentId) : null;
+      if (parent) parent.replies.push(comment);
+      else roots.push(comment);
+    }
+    res.json(roots);
   } catch (error) {
     next(error);
   }
