@@ -7,17 +7,17 @@ import deletePostController from "../controllers/posts/delete_post_controller.js
 import getManagePostsController from "../controllers/posts/get_manage_posts_controller.js";
 import {
   optionalVerifyToken,
-  verifyAdmin,
+  requireAdmin,
   verifyToken,
 } from "../middlewares/auth_middleware.js";
 
 const postsRouter = Router();
 
 postsRouter.get("/", getPostsController);
-postsRouter.get("/manage", verifyToken, verifyAdmin, getManagePostsController);
+postsRouter.get("/manage", verifyToken, requireAdmin, getManagePostsController);
 postsRouter.get("/:id", optionalVerifyToken, getPostController);
-postsRouter.post("/", verifyToken, verifyAdmin, createPostController);
-postsRouter.put("/:id", verifyToken, verifyAdmin, updatePostController);
-postsRouter.delete("/:id", verifyToken, verifyAdmin, deletePostController);
+postsRouter.post("/", verifyToken, requireAdmin, createPostController);
+postsRouter.put("/:id", verifyToken, requireAdmin, updatePostController);
+postsRouter.delete("/:id", verifyToken, requireAdmin, deletePostController);
 
 export default postsRouter;

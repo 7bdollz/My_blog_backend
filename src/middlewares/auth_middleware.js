@@ -47,7 +47,7 @@ export const optionalVerifyToken = async (req, _res, next) => {
   next();
 };
 
-export const verifyAdmin = (req, res, next) => {
+export const requireAdmin = (req, res, next) => {
   if (req.user?.role !== "ADMIN") {
     return res.status(403).json({ message: "Admin access required" });
   }
