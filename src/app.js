@@ -14,7 +14,8 @@ const allowedOrigins = [
   "http://localhost:5173",
   "http://localhost:5174",
   "http://localhost:3000",
-  "https://yourfrontend.com",
+  "https://my-blog-frontend.ibehsuccess06.workers.dev/",
+  "https://my-blog-user-frontend.ibehsuccess06.workers.dev/",
 ];
 const localOriginPattern = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
 
@@ -23,7 +24,8 @@ app.use(
     origin: (origin, callback) => {
       // Allow tools like Postman or server-to-server requests
       const isAllowedLocalOrigin =
-        process.env.NODE_ENV !== "production" && localOriginPattern.test(origin || "");
+        process.env.NODE_ENV !== "production" &&
+        localOriginPattern.test(origin || "");
 
       if (!origin || allowedOrigins.includes(origin) || isAllowedLocalOrigin) {
         callback(null, true);
@@ -66,4 +68,3 @@ app.use("/myblogapi/v1", indexRouter);
 app.use(errorHandler);
 
 export default app;
-
