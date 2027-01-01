@@ -14,8 +14,8 @@ const allowedOrigins = [
   "http://localhost:5173",
   "http://localhost:5174",
   "http://localhost:3000",
-  "https://my-blog-frontend.ibehsuccess06.workers.dev/",
-  "https://my-blog-user-frontend.ibehsuccess06.workers.dev/",
+  "https://my-blog-frontend.ibehsuccess06.workers.dev",
+  "https://my-blog-user-frontend.ibehsuccess06.workers.dev",
 ];
 const localOriginPattern = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
 
